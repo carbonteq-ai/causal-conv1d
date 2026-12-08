@@ -12,8 +12,8 @@ there.
 
 ## Status
 
-Published binary rebuild. Release `carbonteq-v1.7.0+cu130torch2.13` retains
-one wheel; see Releases.
+Published binary rebuilds. Releases `carbonteq-v1.7.0+cu130torch2.13` and
+`carbonteq-v1.7.0+cu130torch2.14` each retain one wheel; see Releases.
 
 ## Upstream base
 
@@ -58,6 +58,12 @@ The build is hermetic but not bit-reproducible: nvcc embeds per-process
 | Tag | Wheel | SHA-256 |
 | --- | --- | --- |
 | `carbonteq-v1.7.0+cu130torch2.13` | `causal_conv1d-1.7.0+cu130torch2.13-cp313-cp313-linux_x86_64.whl` | `b69f39142ac88cac91cba5f954cb616c50bc49933cd84f349319420470a4947a` |
+| `carbonteq-v1.7.0+cu130torch2.14` | `causal_conv1d-1.7.0+cu130torch2.14-cp313-cp313-linux_x86_64.whl` | `d887d4a450147d3c46540006d28840d970631c924683df4222fb40c25e2d5beb` |
+
+The torch 2.14 wheel (Posttrain 0.5.0) uses the same recipe with torch
+2.14.0+cu130 and `CAUSAL_CONV1D_LOCAL_VERSION=cu130torch2.14`: the same base
+tree (setup.py, `csrc/` and `causal_conv1d/` hashes match `cd81f04`), CUDA
+13.0.88, and SASS for sm75/80/86/87/89/90/100/103/110/120/121.
 
 Publication follows Posttrain's retained-asset route: Posttrain's
 `publish-causal-conv1d-internal.yml` downloads the release asset, checks the
